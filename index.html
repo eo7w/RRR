@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Multi-file Three.js arcade racing game through a lush pine landscape." />
+<title>Emerald Circuit</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud">
+  <section id="lap-panel" class="panel" aria-label="Race information">
+    <dl>
+      <dt>Lap</dt><dd id="lap">1/3</dd>
+      <dt>Time</dt><dd id="time">0:00.0</dd>
+      <dt>Best</dt><dd id="best">--:--.-</dd>
+      <dt>Last</dt><dd id="last">--:--.-</dd>
+      <dt>Score</dt><dd id="score">0</dd>
+    </dl>
+  </section>
+  <section id="map-panel" class="panel" aria-label="Track map">
+    <canvas id="minimap" width="160" height="160" aria-hidden="true"></canvas>
+  </section>
+  <section id="speed-panel" class="panel" aria-label="Speedometer">
+    <div class="gauge-wrap">
+      <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+        <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+        <circle class="gauge-fill" id="gauge" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="speed-readout">
+        <span id="gear" class="gear">N</span>
+        <output id="speed">0</output>
+        <span class="unit">km/h</span>
+      </div>
+    </div>
+  </section>
+  <div id="drift" class="panel hidden">
+    <span id="drift-points">0</span>
+    <span id="drift-combo">x1.0</span>
+  </div>
+  <div id="center-message" class="panel hidden" role="status">
+    <span id="center-message-text"></span>
+  </div>
+  <div id="hint" class="panel">WASD or arrows to drive, Space to drift, C camera, M sound, R restart, Esc pause</div>
+</div>
+
+<div id="overlay">
+  <section class="panel overlay-card" aria-labelledby="overlay-title">
+    <h1 id="overlay-title">Emerald Circuit</h1>
+    <p id="overlay-sub">A winding road through the pines. Arcade racing in Three.js.</p>
+    <div id="race-setup">
+      <label for="laps-select">Race distance</label>
+      <select id="laps-select">
+        <option value="1">1 lap</option>
+        <option value="3" selected>3 laps</option>
+        <option value="5">5 laps</option>
+        <option value="7">7 laps</option>
+      </select>
+    </div>
+    <dl id="controls-list">
+      <div><dt>Accelerate</dt><dd><kbd>W</kbd><span>or</span><kbd>&uarr;</kbd></dd></div>
+      <div><dt>Brake / reverse</dt><dd><kbd>S</kbd><span>or</span><kbd>&darr;</kbd></dd></div>
+      <div><dt>Steer</dt><dd><kbd>A</kbd><kbd>D</kbd><span>or</span><kbd>&larr;</kbd><kbd>&rarr;</kbd></dd></div>
+      <div><dt>Handbrake drift</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Camera</dt><dd><kbd>C</kbd></dd></div>
+      <div><dt>Sound</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>Restart race</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+    <div id="overlay-actions">
+      <button id="overlay-button" type="button" disabled>Loading...</button>
+      <button id="overlay-secondary" type="button" class="secondary hidden">Menu</button>
+    </div>
+  </section>
+</div>
+
+<noscript><p style="padding:24px">This game needs JavaScript and WebGL.</p></noscript>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
