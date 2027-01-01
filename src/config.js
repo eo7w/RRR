@@ -1,0 +1,11 @@
+export const MAX_SPEED = 62;
+export const MAX_REVERSE = 12;
+export const ENGINE = 13.5;
+export const BRAKE = 26;
+export const WHEELBASE = 2.9;
+export const ROAD_W = 11;
+export const WATER_Y = -12;
+export const LAKE_X = 450;
+export const LAKE_Z = -350;
+export const DEFAULT_LAPS = 3;
+export const GEAR_MAX = [45, 85, 125, 165, 205, 250];
